@@ -63,11 +63,13 @@ In the vanilla game and any conventional mod, a command is given to a ship by se
 
 That gives us the following code:
 ```
+...
 issue = function(order)
     SignalObject(order.subject, "stop order")
     local zone = ConvertStringToLuaID(tostring(GetContextByClass(order.subject, sameSpaceType, false)))
     SignalObject(order.subject, "attack enemies", zone, nil, 0.2)
 end
+...
 ```
 
 And our overall file will look like this:
